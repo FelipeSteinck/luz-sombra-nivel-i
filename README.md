@@ -2,11 +2,19 @@
 
 Caracterização de padrões de luz e sombra por processamento de imagens, para apoiar futuros ensaios de protótipos agrivoltaicos. Projeto **EEL7815 / Nível I**, independente do monitor STS do Nível II.
 
-**Estado inicial:** métodos implementados, experimento sintético reproduzível e testes de software. Fotografias, treinamento com capturas reais, calibração radiométrica e validação física permanecem pendentes. Não há resultados agrícolas ou de PAR/DLI.
+**Estado:** protótipo implementado, 30 testes de software e avaliação sintética. Foi acrescentado um piloto externo SBU, com fotografias e máscaras de terceiros. Coleta de bancada própria, calibração radiométrica e validação física permanecem pendentes; não há resultados agrícolas ou de PAR/DLI.
 
 ## Abrir no navegador
 
-No GitHub, escolha **Code → Codespaces → Create codespace on main**. Aguarde instalação, testes e treino sintético. Abra **Ports → Luz e Sombra (8000) → Open in Browser**, mantendo a porta privada. Dependências e programa são executados no seu próprio Codespace; não exigem login em outra ferramenta ou chave de API.
+O repositório disponibiliza o snapshot de fontes em **LuzSombra_NivelI_Inicial.zip**. Extraia o ZIP para examinar e executar o código. No Codespaces, após abrir **Code → Codespaces**, use no terminal, se os fontes ainda estiverem compactados:
+
+```bash
+unzip -o LuzSombra_NivelI_Inicial.zip
+bash scripts/setup_codespaces.sh
+bash scripts/start_background.sh
+```
+
+O editor web do Codespaces apresentou falha de carregamento de tradução (NLS) nesta sessão; a atualização atual foi verificada localmente. A configuração do ambiente está incluída no snapshot. Em um checkout já expandido, os comandos de instalação e início estão automatizados no devcontainer. Abra **Ports → Luz e Sombra (8000) → Open in Browser**, mantendo a porta privada. Dependências e programa são executados no seu próprio Codespace; não exigem login em outra ferramenta ou chave de API.
 
 O servidor inicia automaticamente. Se necessário, no terminal:
 
@@ -82,7 +90,7 @@ python -m luzsombra.demo --manifest data/manifest.json
 
 O manifesto deve conter pelo menos dois grupos independentes em cada divisão. Essa é uma barreira mínima de software, não um tamanho amostral cientificamente suficiente. O exemplo estrutural está em `docs/manifest.example.json`. Os modelos reais ficam em `models/real/` e aparecem após recarregar a página. A CLI padrão usa o mesmo pré-processamento base da demonstração; parâmetros customizados podem ser fornecidos à função Python `train_experiment` com protocolo documentado.
 
-Baixe suas anotações antes de recarregar/fechar a página. A tela de experimento mostra o benchmark sintético; para dados reais, leia `models/real/evaluation.json`. Ainda não há validação real nesta versão.
+Baixe suas anotações antes de recarregar/fechar a página. A tela de experimento separa demonstração sintética e piloto externo SBU; para coleta própria, leia `models/real/evaluation.json`. O piloto externo não valida uma nova bancada ou câmera.
 
 ## O que o programa não mede
 
@@ -104,6 +112,30 @@ Captura real exige alvo fosco, geometria conhecida, exposição e iluminação c
 
 ## Autoria e etapa seguinte
 
-Implementação própria inicial para Luiz Felipe Steinck e equipe a definir. Não foi clonado nem incorporado código de repositórios acadêmicos de terceiros. As bibliotecas mantêm suas respectivas licenças; consulte `REFERENCIAS.md`. Não é atribuída automaticamente uma licença ampla às fotos, documentos ou código autoral.
+Projeto individual de Luiz Felipe Steinck. Professor: Joceli Mayer. Não foi clonado nem incorporado código de repositórios acadêmicos de terceiros. As bibliotecas mantêm suas respectivas licenças; consulte `REFERENCIAS.md`. Não é atribuída automaticamente uma licença ampla às fotos, documentos ou código autoral.
 
-A etapa 2 será elaborar a proposta do Nível I a partir do escopo testado e, posteriormente, o relatório com evidências reais disponíveis. STS e seu relatório de Nível II não foram alterados.
+A proposta e o relatório técnico IEEE foram preparados no pacote de entrega, com autoria individual, professor e evidências do piloto. A avaliação de bancada própria permanece como continuação experimental. STS e seu relatório de Nível II não foram alterados.
+
+
+## Avaliação externa SBU
+
+O pacote oficial, com aproximadamente 300 MB, foi obtido da página dos autores. O README da base permite uso não comercial com citação. Não se distribuem suas fotografias originais neste repositório.
+
+```bash
+python -m luzsombra.public_benchmark --download
+```
+
+O importador seleciona por ordem SHA256 com semente 20261022: 80 imagens de treino e 20 de validação do treino oficial; 80 imagens do teste oficial. Máscaras externas são binarizadas por limiar fixo >=128, sem excluir a penumbra. O pré-processamento permanece fixo. A validação escolhe k; o teste só é avaliado depois da seleção. O processamento completo pode levar vários minutos em CPU.
+
+`evidence/sbu/protocol.json` registra a lista e os hashes antes do ajuste. `evaluation.json` guarda métricas por imagem, médias e intervalos bootstrap exploratórios. `evidence/sbu/models/` contém os parâmetros numéricos do piloto. Esses classificadores aparecem na interface com o rótulo SBU. Não foram treinados em uma bancada própria.
+
+Este é um **piloto, não o resultado no SBU completo**. Grupos são imagens; verifica-se duplicação exata, mas não há garantia de independência semântica entre cenas similares. A área segmentada não mede atenuação luminosa ou PAR. Veja `docs/BASES_E_EVIDENCIAS.md`.
+
+Para gerar as figuras científicas a partir dos resultados efetivos:
+
+```bash
+python -m pip install -r requirements-docs.txt
+python scripts/report_figures.py --destination ../Relatorio_LuzSombra_IEEE
+```
+
+A proposta e o relatório usam IEEEtran, autoria individual de Luiz Felipe Steinck e Prof. Joceli Mayer. Fotografias externas, imagens artificiais e ensaios físicos pendentes são identificados separadamente.
