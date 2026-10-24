@@ -117,9 +117,9 @@ Captura real exige alvo fosco, geometria conhecida, exposição e iluminação c
 
 ## Autoria e etapa seguinte
 
-[Pacote de entrega de 24/10/2026](LuzSombra_NivelI_Entrega_2026-10-24.zip): fontes do programa, proposta IEEE de 3 páginas, relatório IEEE de 6 páginas, fontes LaTeX, figuras e registros de verificação. O relatório registra as limitações do piloto e a coleta de bancada pendente.
+[Pacote de entrega de 24/10/2026, revisão 1](LuzSombra_NivelI_Entrega_2026-10-24_Rev1.zip): fontes do programa, proposta IEEE de 3 páginas, relatório IEEE de 7 páginas, fontes LaTeX, figuras e registros de verificação. A revisão bibliográfica acrescenta 12 leituras complementares com temas e links de consulta. O relatório registra as limitações do piloto e a coleta de bancada pendente.
 
-Projeto individual de Luiz Felipe Steinck. Professor: Joceli Mayer. Não foi clonado nem incorporado código de repositórios acadêmicos de terceiros. As bibliotecas mantêm suas respectivas licenças; consulte `REFERENCIAS.md`. Não é atribuída automaticamente uma licença ampla às fotos, documentos ou código autoral.
+Projeto individual de Luiz Felipe Steinck. Professor: Joceli Mayer. A aplicação e seu fluxo experimental foram desenvolvidos neste projeto com as bibliotecas identificadas em `REFERENCIAS.md`, que mantêm suas respectivas licenças. As bases SBU e ISTD são citadas para identificar os dados disponíveis. A bibliografia complementar reúne 12 sugestões de leitura sobre os fundamentos, a avaliação e a futura calibração. Não é atribuída automaticamente uma licença ampla às fotos, documentos ou código autoral.
 
 A proposta e o relatório técnico IEEE foram preparados no pacote de entrega, com autoria individual, professor e evidências do piloto. A avaliação de bancada própria permanece como continuação experimental. STS e seu relatório de Nível II não foram alterados.
 
