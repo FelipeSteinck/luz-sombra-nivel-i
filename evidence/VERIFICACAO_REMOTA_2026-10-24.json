@@ -1,0 +1,30 @@
+{
+  "data": "2026-10-24",
+  "repositorio": "https://github.com/FelipeSteinck/luz-sombra-nivel-i",
+  "commit_verificado": "b848feceea9dac82580870b37209568e094d7596",
+  "codespaces": {
+    "nome": "organic enigma",
+    "sistema": "Linux",
+    "python": "3.11",
+    "comando": "bash scripts/setup_codespaces.sh",
+    "testes_passaram": 30,
+    "demonstracao_sintetica_gerada": true,
+    "porta": 8000,
+    "visibilidade": "Private"
+  },
+  "github_actions": {
+    "url": "https://github.com/FelipeSteinck/luz-sombra-nivel-i/actions/runs/40107922578",
+    "status_observado": "Success",
+    "duracao_total_segundos": 33,
+    "etapas": ["instalar dependencias", "python -m pytest -q", "python -m luzsombra.demo"],
+    "avisos_nao_bloqueantes": ["acoes checkout v4 e setup-python v5 usam Node 20; o runner as executou com Node 24", "migracao anunciada de ubuntu-latest para Ubuntu 26"]
+  },
+  "interface_https": {
+    "analise_demonstracao": "concluida",
+    "modelos_disponiveis": "quatro sinteticos e quatro SBU",
+    "tabela_sbu": "conferida; NB F1 macro 0.735 e Otsu 0.669",
+    "webcam_fisica": "nao acionada nesta verificacao"
+  },
+  "limites": ["nao houve novo treinamento SBU", "nao houve coleta de bancada", "verificacao de software nao valida radiometria, PAR/DLI ou agricultura"],
+  "ajuste_versionamento": "A regra /models/ ignora somente modelos locais na raiz; evidence/sbu/models permanece versionado."
+}

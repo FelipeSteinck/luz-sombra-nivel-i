@@ -6,6 +6,8 @@ Caracterização de padrões de luz e sombra por processamento de imagens, para 
 
 ## Abrir no navegador
 
+Verificação de 24/10/2026: 30 testes passaram no Codespaces (Linux/Python 3.11), e o [GitHub Actions](https://github.com/FelipeSteinck/luz-sombra-nivel-i/actions/runs/40107922578) concluiu os testes e a geração da demonstração. A interface HTTPS foi conferida com a cena sintética e a tabela SBU. Registro: `evidence/VERIFICACAO_REMOTA_2026-10-24.json`.
+
 Os fontes estão versionados diretamente neste repositório. No GitHub, escolha **Code → Codespaces → Create codespace on main**, ou reabra seu Codespace existente. A configuração usa Python 3.11; na criação, instala dependências, executa testes e gera a demonstração sintética. O servidor inicia automaticamente na porta 8000.
 
 Abra **Ports → Luz e Sombra (8000) → Open in Browser**, mantendo a porta privada. O processamento roda no Codespace; não há chave de API nem login obrigatório em outra ferramenta. Sua câmera só é solicitada pelo navegador se você clicar em Abrir webcam.
@@ -114,6 +116,8 @@ Captura real exige alvo fosco, geometria conhecida, exposição e iluminação c
 - `.devcontainer/`, `.github/`: execução no Codespaces e CI.
 
 ## Autoria e etapa seguinte
+
+[Pacote de entrega de 24/10/2026](LuzSombra_NivelI_Entrega_2026-10-24.zip): fontes do programa, proposta IEEE de 3 páginas, relatório IEEE de 6 páginas, fontes LaTeX, figuras e registros de verificação. O relatório registra as limitações do piloto e a coleta de bancada pendente.
 
 Projeto individual de Luiz Felipe Steinck. Professor: Joceli Mayer. Não foi clonado nem incorporado código de repositórios acadêmicos de terceiros. As bibliotecas mantêm suas respectivas licenças; consulte `REFERENCIAS.md`. Não é atribuída automaticamente uma licença ampla às fotos, documentos ou código autoral.
 
