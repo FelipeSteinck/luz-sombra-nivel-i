@@ -6,21 +6,24 @@ Caracterização de padrões de luz e sombra por processamento de imagens, para 
 
 ## Abrir no navegador
 
-O repositório disponibiliza o snapshot de fontes em **LuzSombra_NivelI_Inicial.zip**. Extraia o ZIP para examinar e executar o código. No Codespaces, após abrir **Code → Codespaces**, use no terminal, se os fontes ainda estiverem compactados:
+Os fontes estão versionados diretamente neste repositório. No GitHub, escolha **Code → Codespaces → Create codespace on main**, ou reabra seu Codespace existente. A configuração usa Python 3.11; na criação, instala dependências, executa testes e gera a demonstração sintética. O servidor inicia automaticamente na porta 8000.
+
+Abra **Ports → Luz e Sombra (8000) → Open in Browser**, mantendo a porta privada. O processamento roda no Codespace; não há chave de API nem login obrigatório em outra ferramenta. Sua câmera só é solicitada pelo navegador se você clicar em Abrir webcam.
+
+Para iniciar manualmente no terminal do projeto:
 
 ```bash
-unzip -o LuzSombra_NivelI_Inicial.zip
 bash scripts/setup_codespaces.sh
 bash scripts/start_background.sh
 ```
 
-O editor web do Codespaces apresentou falha de carregamento de tradução (NLS) nesta sessão; a atualização atual foi verificada localmente. A configuração do ambiente está incluída no snapshot. Em um checkout já expandido, os comandos de instalação e início estão automatizados no devcontainer. Abra **Ports → Luz e Sombra (8000) → Open in Browser**, mantendo a porta privada. Dependências e programa são executados no seu próprio Codespace; não exigem login em outra ferramenta ou chave de API.
-
-O servidor inicia automaticamente. Se necessário, no terminal:
+Se preferir manter os registros no terminal:
 
 ```bash
 python -m uvicorn webapp:app --host 0.0.0.0 --port 8000
 ```
+
+O arquivo LuzSombra_NivelI_Inicial.zip preserva o snapshot de transferência de 22/10/2026. Para desenvolver, use os fontes da árvore principal.
 
 ## Executar localmente
 

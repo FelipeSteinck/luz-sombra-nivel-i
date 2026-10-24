@@ -1,0 +1,14 @@
+{
+  "full_suite": "30 passed",
+  "public_API": "prediction matches saved benchmark for first test image",
+  "image_id": "SBU_5-2003-088tes",
+  "macro_f1": 0.4470687343865811,
+  "source_models": 8,
+  "runtime": {
+    "python": "3.12.14",
+    "numpy": "1.26.4",
+    "opencv": "4.11.0",
+    "scikit_learn": "1.6.1",
+    "scipy": "1.17.1"
+  }
+}

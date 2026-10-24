@@ -1,0 +1,12 @@
+{
+  "data_type": "real",
+  "provenance": "EXEMPLO DE ESTRUTURA. Substituir por arquivos e grupos efetivamente adquiridos; não são dados reais fornecidos.",
+  "scenes": [
+    {"id":"R01","group":"G01","split":"train","image":"images/R01.png","mask":"masks/R01.png"},
+    {"id":"R02","group":"G02","split":"train","image":"images/R02.png","mask":"masks/R02.png"},
+    {"id":"R03","group":"G03","split":"validation","image":"images/R03.png","mask":"masks/R03.png"},
+    {"id":"R04","group":"G04","split":"validation","image":"images/R04.png","mask":"masks/R04.png"},
+    {"id":"R05","group":"G05","split":"test","image":"images/R05.png","mask":"masks/R05.png"},
+    {"id":"R06","group":"G06","split":"test","image":"images/R06.png","mask":"masks/R06.png"}
+  ]
+}
